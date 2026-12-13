@@ -1,0 +1,14 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  # Misma imagen de Debian para todas las maquinas
+  config.vm.box = "debian/bookworm64"
+
+  # Servidor DNS primario
+  config.vm.define "ns1" do |ns1|
+    ns1.vm.hostname = "ns1"
+    ns1.vm.network "private_network", ip: "192.168.57.10"
+    ns1.vm.provision "shell", path: "config/ns1.sh"
+  end
+end 
