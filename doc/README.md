@@ -146,3 +146,28 @@ nslookup www.josealejandro.test
 nslookup 192.168.57.102
 ```
 ![nslookup](04-nslookup.png)
+## 5. Reenvío
+En ns1 dejo `tcpdump` escuchando:
+```bash
+sudo tcpdump -n -i any port 53 and host 1.1.1.1
+```
+En el cliente pregunto por un dominio externo:
+```bash
+dig @192.168.57.10 www.debian.org
+```
+En la captura se ve que ns1 envía la consulta a 1.1.1.1.
+![Reenvío](05-reenvio.png)
+## 6. Caché
+En el cliente hago dos veces la misma consulta. La segunda tarda menos porque
+la respuesta ya está guardada:
+```bash
+dig @192.168.57.10 www.wikipedia.org
+dig @192.168.57.10 www.wikipedia.org
+```
+![Consultas repetidas](06-cache-dig.png)
+En ns1 vuelco la caché a un fichero y busco la respuesta:
+```bash
+sudo rndc dumpdb -cache
+sudo grep -i wikipedia /var/cache/bind/named_dump.db
+```
+![Volcado de la caché](07-cache-volcado.png)
