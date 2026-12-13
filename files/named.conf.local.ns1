@@ -1,0 +1,15 @@
+// Zona directa (nombre -> IP)
+zone "josealejandro.test" {
+    type master;
+    file "/var/lib/bind/josealejandro.test.dns";
+    allow-transfer { 192.168.57.11; };  // solo ns2
+    notify yes;                         // avisa a ns2 si hay cambios
+};
+
+// Zona inversa (IP -> nombre)
+zone "57.168.192.in-addr.arpa" {
+    type master;
+    file "/var/lib/bind/josealejandro.test.rev";
+    allow-transfer { 192.168.57.11; };  // solo ns2
+    notify yes;
+};
