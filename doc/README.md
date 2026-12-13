@@ -171,3 +171,32 @@ sudo rndc dumpdb -cache
 sudo grep -i wikipedia /var/cache/bind/named_dump.db
 ```
 ![Volcado de la caché](07-cache-volcado.png)
+## 7. Transferencia de zona
+### 7.1. Registros del sistema
+En ns2 fuerzo una transferencia y miro el log:
+```bash
+sudo rndc retransfer josealejandro.test
+sudo journalctl -u named --no-pager | grep -i transfer
+ls -l /var/lib/bind/
+```
+![Log de ns2](08-log-ns2.png)
+En ns1:
+```bash
+sudo journalctl -u named --no-pager | grep -i axfr
+```
+![Log de ns1](09-log-ns1.png)
+### 7.2. AXFR desde el secundario
+En ns2:
+```bash
+dig @192.168.57.10 josealejandro.test AXFR
+dig @192.168.57.10 57.168.192.in-addr.arpa AXFR
+```
+![AXFR desde ns2](10-axfr-ns2.png)
+### 7.3. AXFR desde otro equipo
+Los mismos comandos desde el cliente fallan, porque su IP no está permitida:
+![AXFR desde el cliente](11-axfr-cliente.png)
+En ns1 queda registrado como denegado:
+```bash
+sudo journalctl -u named --no-pager | grep -i denied
+```
+![Petición denegada](12-denegado-log.png)
