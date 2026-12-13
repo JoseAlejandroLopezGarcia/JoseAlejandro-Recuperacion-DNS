@@ -1,0 +1,26 @@
+// Equipos que pueden hacer consultas recursivas
+acl confiables {
+    127.0.0.1;
+    192.168.57.0/24;
+};
+
+options {
+    // Carpeta de trabajo de BIND (aquí se vuelca la caché)
+    directory "/var/cache/bind";
+
+    // Las consultas de otros dominios se reenvían a 1.1.1.1
+    forwarders { 1.1.1.1; };
+    forward only;
+
+    // Por defecto nadie puede transferir zonas
+    allow-transfer { none; };
+
+    // Escucha en local y en la red privada
+    listen-on port 53 { 127.0.0.1; 192.168.57.10; };
+
+    // Recursión ,y caché, solo para los equipos de la ACL
+    recursion yes;
+    allow-recursion { confiables; };
+
+    dnssec-validation yes;
+};

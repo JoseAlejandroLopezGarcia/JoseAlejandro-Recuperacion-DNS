@@ -1,0 +1,2 @@
+# Opciones de arranque de BIND: usuario bind y solo IPv4 (-4)
+OPTIONS="-u bind -4"
