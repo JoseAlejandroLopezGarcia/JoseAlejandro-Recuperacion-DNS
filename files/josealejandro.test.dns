@@ -1,0 +1,24 @@
+;
+; Zona directa de josealejandro.test
+;
+$TTL    86400
+@       IN      SOA     ns1.josealejandro.test. admin.josealejandro.test. (
+                     2026121301         ; Serial (subirlo si se cambia la zona)
+                           3600         ; Refresh
+                           1800         ; Retry
+                         604800         ; Expire
+                          86400 )       ; Negative Cache TTL
+;
+; Servidores DNS de la zona
+@       IN      NS      ns1.josealejandro.test.
+@       IN      NS      ns2.josealejandro.test.
+; Servidor de correo con prioridad 10
+@       IN      MX  10  mail.josealejandro.test.
+; Registros A
+ns1.josealejandro.test.      IN    A    192.168.57.10
+ns2.josealejandro.test.      IN    A    192.168.57.11
+server1.josealejandro.test.  IN    A    192.168.57.100
+server2.josealejandro.test.  IN    A    192.168.57.101
+mail.josealejandro.test.     IN    A    192.168.57.102
+; Alias
+www.josealejandro.test.      IN    CNAME    server1.josealejandro.test.
