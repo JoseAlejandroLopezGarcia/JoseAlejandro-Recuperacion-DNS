@@ -1,0 +1,13 @@
+// Zona directa: copia descargada del primario
+zone "josealejandro.test" {
+    type slave;
+    masters { 192.168.57.10; };
+    file "/var/lib/bind/josealejandro.test.dns";
+};
+
+// Zona inversa: copia descargada del primario
+zone "57.168.192.in-addr.arpa" {
+    type slave;
+    masters { 192.168.57.10; };
+    file "/var/lib/bind/josealejandro.test.rev";
+};
