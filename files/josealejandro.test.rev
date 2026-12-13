@@ -1,0 +1,19 @@
+;
+; Zona inversa de la red 192.168.57.0/24
+;
+$TTL    86400
+@       IN      SOA     ns1.josealejandro.test. admin.josealejandro.test. (
+                     2026121301         ; Serial
+                           3600         ; Refresh
+                           1800         ; Retry
+                         604800         ; Expire
+                          86400 )       ; Negative Cache TTL
+;
+@       IN      NS      ns1.josealejandro.test.
+@       IN      NS      ns2.josealejandro.test.
+; Registros PTR (último número de la IP)
+10      IN      PTR     ns1.josealejandro.test.
+11      IN      PTR     ns2.josealejandro.test.
+100     IN      PTR     server1.josealejandro.test.
+101     IN      PTR     server2.josealejandro.test.
+102     IN      PTR     mail.josealejandro.test.
