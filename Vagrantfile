@@ -17,4 +17,10 @@ Vagrant.configure("2") do |config|
     ns2.vm.network "private_network", ip: "192.168.57.11"
     ns2.vm.provision "shell", path: "config/ns2.sh"
   end
+    # Cliente para las pruebas
+  config.vm.define "cliente" do |cliente|
+    cliente.vm.hostname = "cliente"
+    cliente.vm.network "private_network", ip: "192.168.57.20"
+    cliente.vm.provision "shell", path: "config/cliente.sh"
+  end
 end 
